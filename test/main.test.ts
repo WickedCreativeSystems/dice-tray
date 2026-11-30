@@ -356,3 +356,26 @@ describe('the roll API other plugins call', () => {
 		await expect(plugin.api.roll('2 +')).rejects.toThrow();
 	});
 });
+
+describe('the Roll dice window', () => {
+	it('keeps the formula selected after a roll, so a new one replaces it instead of adding to it', async () => {
+		const { plugin } = await load();
+		const { Modal } = await import('obsidian');
+		let modal: { contentEl: HTMLElement } | undefined;
+		const open = Modal.prototype.open;
+		Modal.prototype.open = function (this: { contentEl: HTMLElement; onOpen(): void }) { modal = this; this.onOpen(); };
+		try {
+			(plugin as never as { commands: { id: string; callback(): void }[] }).commands.find((c) => c.id === 'roll')!.callback();
+		} finally {
+			Modal.prototype.open = open;
+		}
+		const input = modal!.contentEl.querySelector('input')!;
+		input.value = '2d20kh1';
+		input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+		await tick();
+		await tick();
+		expect(modal!.contentEl.querySelector('.dice-tray-modal-total')).toBeTruthy();
+		expect(input.value).toBe('2d20kh1');
+		expect([input.selectionStart, input.selectionEnd]).toEqual([0, 7]);
+	});
+});

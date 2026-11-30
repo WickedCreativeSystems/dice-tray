@@ -120,7 +120,7 @@ A table whose first column holds dice ranges is a lookup table: name the dice in
 
 - `` `dice: #npc|-` `` picks one random note and shows a part of it.
 - `` `dice: #npc|link` `` gives just a link to one random note.
-- `` `dice: 2d#npc` `` takes two parts of each note; `|line`, `|list` and `|table` work as for a note roll.
+- `` `dice: 2d#npc` `` takes two parts of each note (a note with fewer parts than that gives the same part again); `|line`, `|list` and `|table` work as for a note roll.
 
 It needs no other plugin installed.
 
@@ -162,9 +162,9 @@ Dice Tray does not use the network, has no accounts, collects nothing and sends 
 
 ## Install
 
-From Obsidian: Settings → Community plugins → Browse → search "Dice Tray".
+From Obsidian: open Settings → Community plugins. A new vault starts in Restricted mode, with no Browse button: press **Exit Restricted mode** (not **Turn on and reload**, which turns Restricted mode back on). Then press **Browse**, search "Dice Tray", press **Install**, then **Enable**.
 
-By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest release into `<your vault>/.obsidian/plugins/dice-tray/`, then enable it under Community plugins.
+By hand: download `main.js`, `manifest.json` and `styles.css` from [the latest release](https://github.com/WickedCreativeSystems/dice-tray/releases/latest) into `<your vault>/.obsidian/plugins/dice-tray/`. Make the `plugins` and `dice-tray` folders if they aren't there. `.obsidian` is a hidden folder, so turn on hidden files in your file manager to see it. Then open Settings → Community plugins, press **Exit Restricted mode** if it shows, press the reload button (the circular-arrow icon) next to Installed plugins, and switch Dice Tray on.
 
 ## Also from this maker
 
@@ -176,6 +176,8 @@ By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest releas
 
 ## Source
 
+https://github.com/walkertbrown/dice-tray
+
 ## On your players' phones
 
 [DM Screen](https://github.com/walkertbrown/dm-screen), from the same maker, shows the rolls you click on your players' phones. They open a link or a QR code in any phone browser, with nothing to install. DM Screen is paid ($12 once, on itch.io) with a free one-hour trial. Dice Tray stays free.
@@ -183,8 +185,6 @@ By hand: copy `main.js`, `manifest.json` and `styles.css` from the latest releas
 ## Playing alone
 
 [Solo Oracle](https://github.com/walkertbrown/solo-oracle), from the same maker, is for games with no GM: ask it yes or no, frame scenes, keep threads and people, and roll on your own tables, with every answer written into the note. It's free.
-
-https://github.com/walkertbrown/dice-tray
 
 ## Build
 

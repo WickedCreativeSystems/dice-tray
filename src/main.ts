@@ -660,6 +660,8 @@ class RollModal extends Modal {
 				out.createDiv({ cls: 'dice-tray-modal-total', text: r.total });
 				out.createDiv({ cls: 'dice-tray-modal-detail', text: r.detail });
 				showRecent();
+				// the formula stays, selected: Enter rolls it again, typing replaces it instead of adding to it
+				input.select();
 			} catch (e) {
 				new Notice(e instanceof DiceError ? e.message : 'Could not roll');
 			}
