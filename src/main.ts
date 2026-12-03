@@ -852,6 +852,13 @@ class DiceTraySettingTab extends PluginSettingTab {
 					defaultValue: 'none',
 				},
 			},
+			{
+				name: 'More from the same maker',
+				desc: 'DM Screen, Mapsmith Pro, Solo Oracle Pro and Bulkhead, the four paid tools, come together in one bundle on itch.',
+				render: (setting) => {
+					setting.descEl.createDiv().createEl('a', { text: 'The Tabletop Toolkit on itch', href: 'https://bulkhead.bananafest-destiny.com/go/bundle/dice-tray-settings' });
+				},
+			},
 		];
 	}
 	getControlValue(key: string): unknown {

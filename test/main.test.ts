@@ -252,7 +252,7 @@ describe('Dice Tray in a (fake) note', () => {
 
 	it('exposes searchable settings and persists a change', async () => {
 		const tab = (plugin as never as { settingTab: { getSettingDefinitions(): { name: string }[]; setControlValue(k: string, v: unknown): Promise<void>; getControlValue(k: string): unknown } }).settingTab;
-		expect(tab.getSettingDefinitions().map((d) => d.name)).toEqual(['Default die', 'Show the formula', 'Animate rolls', 'Throw dice', 'Round results']);
+		expect(tab.getSettingDefinitions().map((d) => d.name)).toEqual(['Default die', 'Show the formula', 'Animate rolls', 'Throw dice', 'Round results', 'More from the same maker']);
 		await tab.setControlValue('defaultFaces', 8);
 		expect(tab.getControlValue('defaultFaces')).toBe(8);
 		expect(plugin.doRoll('1d').groups[0]!.faces).toBe('8');

@@ -1,6 +1,6 @@
 {
 	"name": "dice-tray",
-	"version": "0.6.1",
+	"version": "0.6.2",
 	"description": "Dice Tray, a dice and random-table roller for Obsidian notes.",
 	"main": "main.js",
 	"type": "module",
