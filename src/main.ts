@@ -142,7 +142,9 @@ export default class DiceTrayPlugin extends Plugin {
 
 	async onload() {
 		await this.loadSettings();
-		this.registerMarkdownPostProcessor((el, ctx) => this.processInline(el, ctx));
+		// Early (sortOrder -200), so a note's `dice:` code is ours before another dice plugin that reads the same
+		// prefix takes it: Dice+ runs at -100 when Atlas VTT is installed (found in the Obsidian rig, 9 Dec 2026).
+		this.registerMarkdownPostProcessor((el, ctx) => this.processInline(el, ctx), -200);
 		this.registerEditorExtension(liveRolls((src, whole, view) => this.liveChip(src, whole, view), (s) => s.field(editorLivePreviewField, false) ?? false));
 		this.registerMarkdownCodeBlockProcessor('dice', (source, el, ctx) => {
 			// ```dice
